@@ -1,30 +1,53 @@
 @model Biblioteca.Models.Author
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalii autor";
 }
 
-<h1>Details</h1>
+<h1>@Model.FullName</h1>
 
-<div>
-    <h4>Author</h4>
-    <hr />
+<p>Prenume: @Model.FirstName</p>
+<p>Nume: @Model.LastName</p>
 
-    <dl class="row">
-        <dt class="col-sm-2">FirstName</dt>
-        <dd class="col-sm-10">@Model.FirstName</dd>
+<p>
+    <strong>Număr total de comenzi:</strong>
+    @ViewData["TotalOrders"]
+</p>
 
-        <dt class="col-sm-2">LastName</dt>
-        <dd class="col-sm-10">@Model.LastName</dd>
+<p>
+    <strong>Preț mediu al cărților:</strong>
+    @(((decimal)ViewData["AveragePrice"]!).ToString("0.00")) lei
+</p>
 
-        <dt class="col-sm-2">FullName</dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(m => m.FullName)
-        </dd>
-    </dl>
-</div>
+<h3>Cărțile autorului</h3>
 
-<div>
-    <a asp-action="Edit" asp-route-id="@Model.ID">Edit</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titlu</th>
+            <th>Gen</th>
+            <th>Preț</th>
+            <th>Număr comenzi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model.Books)
+        {
+            <tr>
+                <td>
+                    <a asp-controller="Books"
+                       asp-action="Details"
+                       asp-route-id="@book.ID">
+                        @book.Title
+                    </a>
+                </td>
+                <td>@book.Genre?.Name</td>
+                <td>@book.Price.ToString("0.00")</td>
+                <td>@book.Orders.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.ID">Edit</a> |
+<a asp-action="Index">Back to List</a>
