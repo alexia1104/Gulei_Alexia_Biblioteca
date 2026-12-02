@@ -1,23 +1,17 @@
-@model IEnumerable<Biblioteca.Models.Book>
+@model IEnumerable<Biblioteca.Models.BookRow>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Catalogul Bibliotecii";
 }
 
-<h1>Index</h1>
-
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+<h1>Catalogul Bibliotecii</h1>
 
 <table class="table">
     <thead>
         <tr>
-            <th>Title</th>
-            <th>Author</th>
-            <th>Price</th>
-            <th>Genre</th>
-            <th></th>
+            <th>Titlu</th>
+            <th>Autor</th>
+            <th>Număr comenzi</th>
         </tr>
     </thead>
     <tbody>
@@ -26,13 +20,7 @@
             <tr>
                 <td>@item.Title</td>
                 <td>@item.Author</td>
-                <td>@item.Price</td>
-                <td>@item.Genre?.Name</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                    <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                    <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-                </td>
+                <td>@item.Orders</td>
             </tr>
         }
     </tbody>
